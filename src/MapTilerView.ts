@@ -173,6 +173,9 @@ function defineMapTilerMapView(name: string, defaultProjection: MapProjection) {
             if (destroyed) return;
             const typed = ctrl as MapTilerViewController;
             mapViewStateInternal(state).setController(ctrl);
+            // A design change redraws what the camera overlays read from the design
+            // (its attribution), as a camera change does.
+            mapViewStateInternal(state).setMapDesignTypeChangeListener(() => { cameraTick.value++; });
             mapViewStateInternal(state).setCameraPositionChangeListener(() => {
               cameraTick.value++;
             });
@@ -261,6 +264,7 @@ function defineMapTilerMapView(name: string, defaultProjection: MapProjection) {
 
       onBeforeUnmount(() => {
         destroyed = true;
+        mapViewStateInternal(state).setMapDesignTypeChangeListener(null);
         mapViewStateInternal(state).setCameraPositionChangeListener(null);
         mapViewStateInternal(state).setController(null);
         typedController.value = null;
