@@ -1,0 +1,49 @@
+{
+  "name": "@mapconductor/vue-for-maptiler",
+  "version": "0.6.0",
+  "description": "maptiler provider for MapConductor Vue SDK",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --external vue && npm run postbuild",
+    "postbuild": "node -e \"require('fs').copyFileSync(require.resolve('maplibre-gl/dist/maplibre-gl.css'), './dist/style.css')\"",
+    "dev": "tsup src/index.ts --format cjs,esm --external vue --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "maps",
+    "maptiler",
+    "vue",
+    "typescript"
+  ],
+  "author": "MapConductor",
+  "license": "Apache-2.0",
+  "peerDependencies": {
+    "@mapconductor/js-sdk-core": "^0.5.0",
+    "maplibre-gl": ">=6.17.0 <7",
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@mapconductor/js-sdk-core": "^0.5.0",
+    "@mapconductor/js-sdk-vue": "^0.6.0",
+    "@mapconductor/js-for-maptiler": "^0.6.0"
+  },
+  "devDependencies": {
+    "maplibre-gl": "^6.17.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.47"
+  }
+}
