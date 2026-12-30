@@ -41,7 +41,7 @@
     "@mapconductor/js-for-maptiler": "^0.6.0"
   },
   "devDependencies": {
-    "maplibre-gl": "^6.17.0",
+    "maplibre-gl": "^6.23.1",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vue": "^3.5.47"
