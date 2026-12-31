@@ -32,6 +32,7 @@ import {
   useCircleTilingOptions,
   useMarkerRenderingSupport,
   useVectorStyleMutationSupport,
+  stackInfoBubbles,
 } from '@mapconductor/js-sdk-vue/internal';
 import {
   OverlayCollector,
@@ -295,7 +296,7 @@ function defineMapTilerMapView(name: string, defaultProjection: MapProjection) {
                   })
                 : null,
               bubbleEntries.value.length > 0 && typed
-                ? h('div', { style: overlayLayer }, bubbleEntries.value.map((entry) => {
+                ? h('div', { style: overlayLayer }, stackInfoBubbles(bubbleEntries.value, state.cameraPosition).map((entry) => {
                     const icon = entry.icon;
                     return h(
                       InfoBubbleOverlay,
