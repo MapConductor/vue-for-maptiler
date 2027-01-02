@@ -1,6 +1,6 @@
 {
   "name": "@mapconductor/vue-for-maptiler",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "maptiler provider for MapConductor Vue SDK",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -36,9 +36,9 @@
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@mapconductor/js-sdk-core": "^0.5.0",
-    "@mapconductor/js-sdk-vue": "^0.6.0",
-    "@mapconductor/js-for-maptiler": "^0.6.0"
+    "@mapconductor/js-sdk-core": "^0.5.2",
+    "@mapconductor/js-sdk-vue": "^0.6.1",
+    "@mapconductor/js-for-maptiler": "^0.6.1"
   },
   "devDependencies": {
     "maplibre-gl": "^6.23.1",
